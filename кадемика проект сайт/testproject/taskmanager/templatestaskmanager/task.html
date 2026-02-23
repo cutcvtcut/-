@@ -1,0 +1,27 @@
+{% extends 'taskmanager/base.html' %}
+
+{% block title%}
+{{ title }}
+{% endblock %}
+
+{% block content%}
+<h1 class="mt-2">
+    {{ title }}
+</h1>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="title" class="form-label">Название задачи</label>
+    {{ form.title }}
+    <div id="titleHelp" class="form-text">Введите название задачи</div>
+  </div>
+  <div class="mb-3">
+    <label for="description" class="form-label">Описание задачи</label>
+    {{ form.description }}
+    <div id="descriptionHelp" class="form-text">Опишите вашу задачу подробнее</div>
+  </div>
+  <button type="submit" class="btn btn-success">Создать</button>
+</form>
+
+{% endblock %}

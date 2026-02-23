@@ -1,0 +1,20 @@
+{% extends 'taskmanager/base.html' %}
+
+{% block title%}
+{{ title }}
+{% endblock %}
+pgAdmin
+{% block content%}
+<h1 class="mt-2">
+    {{ title }} <a type="button" href="/task" class="btn btn-info"><b>+</b></a>
+</h1>
+{% for task in tasks %}
+    <div class="alert alert-success mt-2">
+        <h3>{{ task.title }}</h3>
+        <p>{{ task.description }}</p>
+        <button type="button" class="btn btn-success">Выполнена</button>
+        <button type="button" class="btn btn-secondary">Редактировать</button>
+        <a href="delete/{{ task.id }}" class="btn btn-danger">Удалить</a>
+    </div>
+{% endfor %}
+{% endblock %}
